@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toppleworks — a physics sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #17222e;
+    color: #eef4f8;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #101820;
+    border-bottom: 2px solid #2b3d4f;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    font-size: 19px;
+    margin: 0 6px 0 0;
+    letter-spacing: 0.4px;
+    color: #f6c945;
+    white-space: nowrap;
+  }
+  #toolbar { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; flex: 1; }
+  .spacer { flex: 1; }
+  button.tool {
+    font: inherit;
+    font-size: 13.5px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #41586e;
+    background: #22303f;
+    color: #eef4f8;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button.tool:hover { background: #2c4155; }
+  button.tool.active { background: #f6c945; border-color: #f6c945; color: #221a05; font-weight: 600; }
+  button.tool.action { background: #31465c; }
+  button.tool.wide { width: 100%; margin-top: 10px; }
+  #layout { flex: 1; display: flex; min-height: 0; }
+  #stage { position: relative; flex: 1; min-width: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #banner {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(16, 24, 32, 0.92);
+    border: 2px solid #f6c945;
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    z-index: 5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  #banner[hidden] { display: none; }
+  #banner-text { font-size: 18px; font-weight: 650; }
+  #banner-close {
+    font: inherit;
+    border: 1px solid #41586e;
+    background: #22303f;
+    color: #eef4f8;
+    border-radius: 7px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  aside {
+    width: 248px;
+    flex: none;
+    background: #101820;
+    border-left: 2px solid #2b3d4f;
+    padding: 12px;
+    overflow-y: auto;
+  }
+  aside h2 { font-size: 15px; margin: 0 0 10px; color: #9fc3dd; text-transform: uppercase; letter-spacing: 1px; }
+  .card {
+    background: #1a2836;
+    border: 1px solid #33485e;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .card.active { border-color: #f6c945; }
+  .card h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .card p { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: #c3d5e2; }
+  .card-row { display: flex; align-items: center; gap: 10px; }
+  .card-state { color: #7dd87d; font-weight: 650; font-size: 13.5px; }
+  footer {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: #9fc3dd;
+    background: #101820;
+    border-top: 2px solid #2b3d4f;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏗️ Toppleworks</h1>
+  <nav id="toolbar" aria-label="Build and simulation tools"></nav>
+</header>
+<div id="layout">
+  <div id="stage">
+    <canvas id="game" aria-label="Toppleworks physics sandbox: build structures and vehicles, then run the simulation and topple them"></canvas>
+    <div id="banner" hidden>
+      <span id="banner-text"></span>
+      <button id="banner-close" type="button">Keep playing</button>
+    </div>
+  </div>
+  <aside id="cards" aria-label="Challenges"></aside>
+</div>
+<footer>
+  <span>Drag parts to arrange them · Scroll or Q/E rotates · Space runs/pauses · Double-click a bomb (or hover + X) to detonate · C reloads the scene</span>
+  <span>Link two parts with the Spring tool for suspension, ropes and catapults.</span>
+</footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
